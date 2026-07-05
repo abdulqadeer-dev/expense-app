@@ -1,0 +1,819 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  color: var(--text-theme);
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  font-family: "Inter";
+}
+
+a {
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+/* Light Theme */
+[data-theme="light"] {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --bg-sidebar: #ffffff;
+  --bg-navbar: #ffffff;
+
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+  --text-theme: #000;
+
+  --border-color: #e0e0e0;
+
+  --card-bg: #ffffff;
+  --input-bg: #f8fafc;
+
+  --active-nav-bg: #dbeafe;
+  --active-nav-text: #2053c0;
+
+  --button-primary-bg: #3b82f6;
+  --button-primary-text: #ffffff;
+  --button-bg: #111827;
+  --button-add-trans: #000;
+
+  --income-color: #15803d;
+  --expense-color: #b91c1c;
+
+  --chart-bg: #ffffff;
+
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+  --bg-primary: #081226;
+  --bg-secondary: #1e293b;
+  --bg-sidebar: #1e293b;
+  --bg-navbar: #1e293b;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #9ca3af;
+  --text-theme: #fff;
+
+  --border-color: #334155;
+
+  --card-bg: #1e293b;
+  --input-bg: #0b1730;
+
+  --active-nav-bg: #334155;
+  --active-nav-text: #60a5fa;
+
+  --button-primary-bg: #3b82f6;
+  --button-primary-text: #ffffff;
+  --button-bg: #fff;
+  --button-add-trans: #3b82f6;
+
+  --income-color: #16a34a;
+  --expense-color: #dc2626;
+
+  --chart-bg: #0b1730;
+
+  --shadow: none;
+}
+
+.hide {
+  display: none !important;
+}
+
+main {
+  display: flex;
+}
+
+.logo {
+  display: flex;
+  gap: 5px;
+}
+
+.logo i {
+  font-size: 30px;
+}
+
+.logo span {
+  font-size: 11px;
+  line-height: 1;
+}
+
+aside {
+  width: 25%;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  padding: 15px 20px;
+  border-right: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+}
+
+aside .inside-wraper {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 91%;
+}
+
+aside h3,
+span,
+i {
+  color: var(--text-theme);
+}
+
+.option-wraper {
+  margin-top: 30px;
+}
+
+aside .option {
+  display: block;
+  padding: 11px 17px;
+  margin-top: 10px;
+  border-radius: 5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+aside .option-active {
+  background-color: color-mix(
+    in srgb,
+    var(--button-primary-bg) 15%,
+    transparent
+  );
+  color: var(--active-nav-text);
+}
+
+.option-active i {
+  color: var(--active-nav-text);
+}
+
+aside .option:hover {
+  background-color: var(--bg-primary);
+  color: var(--active-nav-text);
+}
+
+aside .option:hover i {
+  color: var(--active-nav-text);
+}
+
+aside .option-active:hover {
+  background-color: color-mix(
+    in srgb,
+    var(--button-primary-bg) 15%,
+    transparent
+  );
+  color: var(--active-nav-text);
+}
+
+.option i {
+  margin-right: 10px;
+}
+
+aside #add-transastion-btn {
+  background-color: var(--button-add-trans);
+  color: #fff;
+  padding: 12px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+#trans-icon {
+  font-size: 20px;
+  color: #fff;
+}
+
+main section {
+  width: 100%;
+  position: relative;
+}
+
+nav {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
+  padding: 20px;
+  gap: 40px;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+}
+
+nav h4 {
+  color: var(--text-theme);
+}
+
+#username {
+  font-weight: 500;
+  font-size: 15px;
+}
+
+#logout {
+  border: 1px solid #cecece;
+  border-radius: 5px;
+  padding: 8px 15px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+#logout i {
+  margin-right: 5px;
+}
+
+.dashboard {
+  background-color: var(--bg-primary);
+  padding: 30px;
+}
+
+.dashboard h1 {
+  font-size: 27px;
+  color: var(--text-theme);
+}
+
+.dashboard > span {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.cards-wraper {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  margin-top: 20px;
+  gap: 20px;
+}
+
+.cards-wraper .card {
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background-color: var(--bg-secondary);
+  padding: 25px 20px;
+  width: 26%;
+}
+
+.cards-wraper .card h2 {
+  color: var(--text-theme);
+}
+
+.cards-wraper .card i {
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 20px;
+}
+
+.ri-bank-fill,
+.ri-coins-fill {
+  background-color: #dbeafe;
+  color: #3b82f6;
+}
+
+.ri-line-chart-fill {
+  color: var(--income-color);
+  background-color: #dcfce7;
+}
+
+.ri-pie-chart-fill {
+  color: var(--expense-color);
+  background-color: #fee2e2;
+}
+
+.cards-wraper .card p {
+  margin-top: 30px;
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider.round {
+  border-radius: 24px;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: 0.2s;
+  cursor: pointer;
+}
+
+.slider-active {
+  background-color: #3b82f6;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.1s;
+}
+
+input:checked + .slider:before {
+  transform: translateX(20px);
+}
+
+.content-bottom {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.content-bottom .left {
+  width: 68%;
+}
+
+.chart-wraper {
+  width: 100%;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 25px;
+}
+
+.chart-div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 280px;
+  background-color: var(--bg-primary);
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+#myChart {
+  width: 100% !important;
+  height: 300px !important;
+  padding: 20px;
+  object-fit: cover;
+}
+
+.chart-wraper h2 {
+  margin-bottom: 20px;
+}
+
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  position: relative;
+}
+
+.content-bottom .card {
+  background-color: var(--bg-secondary);
+  margin-top: 20px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 25px;
+}
+
+.search-wraper {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--bg-primary);
+  padding: 10px 16px;
+  border-radius: 8px;
+  width: 400px;
+  border: 1px solid var(--border-color);
+}
+
+.search-bar input {
+  border: none;
+  background: transparent;
+  outline: none;
+  width: 100%;
+}
+
+#type-filter {
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  cursor: pointer;
+  outline: none;
+}
+
+.table-wraper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 30px;
+}
+
+table thead {
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+  padding: 20px;
+}
+
+#transactionTableBody tr {
+  border-bottom: 1px solid var(--border-color);
+}
+
+#transactionTableBody td {
+  font-size: 14px;
+  color: var(--text-secondary);
+  text-align: center;
+  padding: 10px 0px;
+}
+
+#transactionTableBody .actions i {
+  padding: 5px;
+  font-size: 15px;
+  border-radius: 3px;
+  transition: 0.1s;
+  cursor: pointer;
+}
+
+#transactionTableBody .transaction-category span {
+  color: var(--active-nav-text);
+  background-color: color-mix(
+    in srgb,
+    var(--button-primary-bg) 15%,
+    transparent
+  );
+  padding: 5px 8px;
+  border-radius: 3px;
+}
+
+#transactionTableBody .actions .edit-transaction {
+  margin-right: 5px;
+  color: var(--active-nav-text);
+}
+
+#transactionTableBody .actions .delete-transaction {
+  color: var(--expense-color);
+}
+
+#transactionTableBody .actions .edit-transaction:hover {
+  background-color: color-mix(in srgb, var(--active-nav-text) 30%, transparent);
+}
+
+#transactionTableBody .actions .delete-transaction:hover {
+  background-color: color-mix(in srgb, var(--expense-color) 30%, transparent);
+}
+
+thead::after {
+  content: "";
+  display: block;
+  height: 10px;
+}
+
+table thead tr {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.income-tr-amount {
+  color: var(--income-color) !important;
+}
+
+.expense-tr-amount {
+  color: var(--expense-color) !important;
+}
+
+.content-bottom .left h2 {
+  font-size: 25px;
+  color: var(--text-theme);
+}
+
+.content-bottom .right {
+  width: 32%;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.content-bottom .right h2 {
+  color: var(--text-theme);
+}
+
+.theme-div {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 40px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.theme-div h3 {
+  font-size: 15px;
+  color: var(--text-theme);
+}
+
+#reset-data {
+  color: #dc2626;
+  background-color: color-mix(in srgb, var(--expense-color) 5%, transparent);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 15px;
+  border-radius: 5px;
+  border: 1px solid color-mix(in srgb, var(--expense-color) 20%, transparent);
+  font-weight: 600;
+  font-size: 15px;
+  margin-top: 20px;
+}
+
+#reset-data i {
+  color: #dc2626;
+}
+
+/* settings */
+
+.settings {
+  background-color: var(--bg-primary);
+  padding: 30px;
+  height: calc(100% - 74.67px);
+  display: none;
+}
+
+.settings > span {
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+.settings input {
+  background-color: var(--bg-primary);
+  padding: 10px 16px;
+  border-radius: 8px;
+  display: block;
+  border: 1px solid var(--border-color);
+  width: 100%;
+}
+
+.settings label {
+  font-size: 15px;
+  margin-bottom: 10px;
+  display: inline-block;
+  margin-top: 20px;
+}
+
+.settings select {
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  display: block;
+  width: 100%;
+}
+
+.profile-settings {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: 25px;
+  width: fit-content;
+  margin-top: 30px;
+  border-radius: 10px;
+  width: 60%;
+}
+
+.settings .inputs-wraper {
+  display: flex;
+  gap: 15px;
+}
+
+.settings .inputs-wraper > div {
+  width: 50%;
+}
+
+.save-changes {
+  padding: 10px 20px;
+  background-color: var(--button-add-trans);
+  color: var(--button-primary-text);
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-top: 45px;
+  display: inline-block;
+  font-weight: 500;
+}
+
+/* login - register form */
+
+.login,
+.register {
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--bg-primary);
+  align-items: center;
+  justify-content: center;
+  display: none;
+}
+
+.login-wraper,
+.register-wraper {
+  padding: 40px 25px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  width: min(450px, 90%);
+}
+
+.login h2,
+.register h2 {
+  text-align: center;
+  color: var(--text-theme);
+}
+
+.login span,
+.register span {
+  display: block;
+  font-size: 15px;
+  margin-top: 15px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.login label,
+.register label {
+  display: inline-block;
+  margin-top: 15px;
+}
+
+.login input,
+.register input {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  box-sizing: border-box;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.login p,
+.register p {
+  font-size: 13px;
+  text-align: center;
+  margin-top: 15px;
+}
+
+.login p a,
+.register p a {
+  color: var(--active-nav-text);
+  text-decoration: none;
+}
+
+.login-btn,
+.register-btn {
+  width: 100%;
+  padding: 10px;
+  margin-top: 15px;
+  background-color: #0056b3;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.register-btn {
+  background-color: #28a745;
+}
+
+.login-btn:hover,
+.register-btn:hover {
+  opacity: 0.9;
+}
+
+/* add transaction */
+
+.add-transaction {
+  position: fixed;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+  top: 0;
+  left: 0;
+  background-color: #0000007b;
+  z-index: 9999;
+}
+
+.transaction-wraper {
+  background-color: var(--bg-secondary);
+  padding: 25px;
+  border-radius: 10px;
+  width: 32%;
+}
+
+.add-transaction .flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.ri-close-line {
+  color: var(--text-secondary);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.add-transaction select {
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  width: 100%;
+}
+
+.add-transaction label {
+  color: var(--text-primary);
+  font-size: 15px;
+  display: block;
+  margin-top: 20px;
+  margin-bottom: 5px;
+}
+
+.add-transaction input {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  box-sizing: border-box;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.save-transaction {
+  padding: 10px 20px;
+  background-color: var(--button-add-trans);
+  color: var(--button-primary-text);
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-top: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  width: 100%;
+  border: none;
+}

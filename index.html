@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expanse Tracker</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <main>
+      <aside class="">
+        <div class="logo">
+          <i class="ri-stack-fill"></i>
+          <div>
+            <h3>FinTrack Pro</h3>
+            <span>Enterprise Finance</span>
+          </div>
+        </div>
+        <div class="inside-wraper">
+          <div class="option-wraper">
+            <a class="option dashboard-btn option-active"
+              ><i class="ri-gallery-view-2"></i> Dashboard</a
+            >
+            <a class="option settings-btn"
+              ><i class="ri-settings-3-fill"></i> Settings</a
+            >
+          </div>
+          <a id="add-transastion-btn" href="#"
+            ><span id="trans-icon">+</span> Add Transastion</a
+          >
+        </div>
+      </aside>
+      <section>
+        <nav class="">
+          <h4 id="username">admin</h4>
+          <a id="logout" href="#"
+            ><i class="ri-logout-box-r-line"></i> Logout</a
+          >
+        </nav>
+        <div class="dashboard">
+          <h1>Financial Overview</h1>
+          <span>Real-time tracking application</span>
+          <div class="cards-wraper">
+            <div class="card">
+              <i class="ri-bank-fill"></i>
+              <p>Current Balance</p>
+              <h2 id="current-balance"><span class="currency">$</span>0.00</h2>
+            </div>
+            <div class="card">
+              <i class="ri-line-chart-fill"></i>
+              <p>Total Income</p>
+              <h2 id="total-income"><span class="currency">$</span>0.00</h2>
+            </div>
+            <div class="card">
+              <i class="ri-pie-chart-fill"></i>
+              <p>Total Expense</p>
+              <h2 id="total-expense"><span class="currency">$</span>0.00</h2>
+            </div>
+            <div class="card">
+              <i class="ri-coins-fill"></i>
+              <p>Total Transactions</p>
+              <h2 id="total-transactions">0</h2>
+            </div>
+          </div>
+          <div class="content-bottom">
+            <div class="left">
+              <div class="chart-wraper">
+                <h2>Cash Flow Analysis</h2>
+                <div class="chart-div">
+                  <canvas id="myChart"></canvas>
+                </div>
+              </div>
+              <div>
+                <div class="card table-card">
+                  <div class="card-header">
+                    <h2>All Transactions</h2>
+                  </div>
+                  <div class="search-wraper">
+                    <div class="search-bar">
+                      <i class="ri-search-line"></i>
+                      <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search transactions..."
+                      />
+                    </div>
+                    <select id="type-filter">
+                      <option value="all">All Types</option>
+                      <option value="income">Income Only</option>
+                      <option value="expense">Expense Only</option>
+                    </select>
+                  </div>
+                  <div class="table-wraper">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>DATE</th>
+                          <th>DESCRIPTION</th>
+                          <th>CATEGORY</th>
+                          <th>AMOUNT</th>
+                          <th>ACTIONS</th>
+                        </tr>
+                      </thead>
+                      <tbody id="transactionTableBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="right">
+              <h2>Preferences</h2>
+              <div class="theme-div">
+                <h3>Dark Mode</h3>
+                <label class="switch">
+                  <input type="checkbox" id="darkModeToggle" />
+                  <span class="slider round"></span>
+                </label>
+              </div>
+              <a id="reset-data" href="#"
+                ><i class="ri-delete-bin-7-fill"></i> Reset All Data</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="settings">
+          <h1>Settings</h1>
+          <span>Manage your account profile and app formatting.</span>
+          <div class="profile-settings">
+            <h2>Profile Details</h2>
+            <div class="inputs-wraper">
+              <div>
+                <label for="name">Full Name</label>
+                <input id="name" value="admin" type="text" />
+              </div>
+              <div>
+                <label for="currency">Primary Currency</label>
+                <select id="currency">
+                  <option value="$">USD ($)</option>
+                  <option value="€">EUR (€)</option>
+                  <option value="£">GBP (£)</option>
+                  <option value="₹">INR (₹)</option>
+                  <option value="¥">JPY (¥)</option>
+                </select>
+              </div>
+            </div>
+            <a src="#" class="save-changes">Save Changes</a>
+          </div>
+        </div>
+        <div class="login">
+          <div class="login-wraper">
+            <form>
+              <h2>Welcome Back</h2>
+              <span>Login to FinTrack Pro</span>
+
+              <label for="user-name">User Name</label>
+              <input id="login-user-name" type="text" />
+
+              <label for="password">Password</label>
+              <input id="login-password" type="password" />
+              <a class="login-btn">Login</a>
+
+              <p>
+                Don't have an account?
+                <a href="#" id="register-btn">Register here</a>
+              </p>
+            </form>
+          </div>
+        </div>
+        <div class="register">
+          <div class="register-wraper">
+            <form>
+              <h2>Create Account</h2>
+              <span>Join FinTrack Pro</span>
+
+              <label for="register-user-name">Choose a Username</label>
+              <input id="register-user-name" type="text" />
+
+              <label for="register-password">Password</label>
+              <input id="register-password" type="password" />
+              <a class="register-btn">Register</a>
+
+              <p>
+                Already have an account?
+                <a href="#" id="login-btn">Login here</a>
+              </p>
+            </form>
+          </div>
+        </div>
+        <div class="add-transaction">
+          <div class="transaction-wraper">
+            <div class="flex">
+              <h3>Add Transaction</h3>
+              <i class="ri-close-line close-add-transaction"></i>
+            </div>
+            <form id="add-transaction-form">
+              <label for="transaction-type">Type</label>
+              <select id="transaction-type">
+                <option value="expense">Expense</option>
+                <option value="income">Income</option>
+              </select>
+
+              <label for="transaction-description">Description</label>
+              <input
+                required
+                type="text"
+                id="transaction-description"
+                placeholder="e.g. Amazon, Salary, Coffee"
+              />
+
+              <div class="flex">
+                <div>
+                  <label for="transaction-amount">Amount</label>
+                  <input required id="transaction-amount" type="number" />
+                </div>
+
+                <div>
+                  <label for="transaction-date">Date</label>
+                  <input id="transaction-date" type="date" />
+                </div>
+              </div>
+
+              <label for="transaction-category">Category</label>
+              <select id="transaction-category">
+                <option value="Food & Dining">Food & Dining</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Recharge & Bills">Recharge & Bills</option>
+                <option value="Petrol & Auto">Petrol & Auto</option>
+                <option value="Utilities">Utilities</option>
+                <option value="Salary">Salary</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Other">Other</option>
+              </select>
+
+              <button src="#" type="submit" class="save-transaction">
+                Save Transaction
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
